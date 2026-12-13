@@ -1,246 +1,373 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>Seating Portal</title>
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RVITM Candidate Seating Portal</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
 
-body{
-font-family:Arial,sans-serif;
-background:#f3f4f6;
-margin:0;
-min-height:100vh;
-display:flex;
-flex-direction:column;
-text-align:center;
+html {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1 0 auto;
 }
 
 /* HEADER */
 
-.header{
-background:#05235c;
-padding:14px 20px 18px;
-box-shadow:0 4px 12px rgba(0,0,0,.25);
-color:white;
+.header {
+    background: #05235c;
+    padding: 12px 14px 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.20);
+    color: white;
 }
 
 .header h2,
 .header h3,
-.header h4{
-margin:4px 0;
+.header h4 {
+    margin: 4px 0;
 }
 
-.header h2{
-font-size:18px;
-font-weight:bold;
+.header h2 {
+    font-size: 18px;
+    font-weight: bold;
 }
 
-.header h3{
-color:#facc15;
-font-size:14px;
+.header h3 {
+    color: #facc15;
+    font-size: 14px;
 }
 
-.header h4{
-font-size:12px;
-font-weight:normal;
-}
-
-/* MAIN */
-
-.main-content{
-flex:1;
+.header h4 {
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.4;
 }
 
 /* CARD */
 
-.card{
-background:#fafafa;
-color:black;
-padding:18px;
-border-radius:15px;
-width:92%;
-max-width:430px;
-margin:18px auto;
-box-shadow:0 2px 10px rgba(0,0,0,.12);
-box-sizing:border-box;
+.card {
+    background: #fafafa;
+    color: black;
+
+    padding: 16px;
+    border-radius: 15px;
+
+    width: calc(100% - 30px);
+    max-width: 430px;
+
+    margin: 14px auto;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,.12);
 }
 
 /* SHIFT */
 
-.shift-title{
-font-size:15px;
-font-weight:bold;
-margin-bottom:10px;
-color:#082f75;
+.shift-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #082f75;
 }
 
-.shift-box{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:8px;
-flex-wrap:wrap;
-margin-bottom:14px;
+.shift-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
 }
 
-.shift-box select{
-padding:11px;
-border-radius:8px;
-border:1px solid #d1d5db;
-font-size:14px;
-background:white;
-cursor:pointer;
-min-width:180px;
-outline:none;
+.shift-box select {
+    width: 100%;
+    max-width: 300px;
+
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+    outline: none;
 }
 
 /* SEARCH */
 
-.search-box{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:10px;
-flex-wrap:wrap;
-margin-top:5px;
+.search-box {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 5px;
 }
 
-input{
-width:68%;
-padding:12px;
-border-radius:8px;
-border:1px solid #d1d5db;
-font-size:14px;
-outline:none;
-text-transform:uppercase;
-box-sizing:border-box;
+input {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+
+    padding: 11px 10px;
+
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+
+    font-size: 14px;
+    outline: none;
+    text-transform: uppercase;
 }
 
-button{
-padding:12px 20px;
-background:#032c7a;
-color:white;
-border:none;
-border-radius:8px;
-cursor:pointer;
-font-size:14px;
-font-weight:bold;
+input:focus,
+select:focus {
+    border-color: #032c7a;
 }
 
-button:hover{
-background:#0a3e9f;
+button {
+    padding: 11px 18px;
+
+    background: #032c7a;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
 }
 
-button:disabled{
-background:#9ca3af;
-cursor:not-allowed;
+button:hover {
+    background: #0a3e9f;
+}
+
+button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
 }
 
 /* RESULT */
 
-.result{
-text-align:left;
-margin-top:18px;
+.result {
+    text-align: left;
+    margin-top: 15px;
 }
 
-.result h2{
-font-size:20px;
-text-align:center;
-margin-bottom:15px;
-word-break:break-word;
+.result h2 {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 12px;
+    word-break: break-word;
 }
 
-.result p{
-margin:7px 0;
-font-size:14px;
+.result p {
+    margin: 7px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
-.label{
-color:#082f75;
-font-weight:bold;
+.label {
+    color: #082f75;
+    font-weight: bold;
 }
 
-.value{
-color:black;
+.value {
+    color: black;
 }
 
 /* INFO BOX */
 
-.info-box{
-margin-top:10px;
-border:1px solid #d1d5db;
-border-radius:10px;
-padding:9px 11px;
-background:white;
-line-height:1.35;
-font-size:13.5px;
+.info-box {
+    margin-top: 10px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+
+    padding: 9px 11px;
+    background: white;
+
+    line-height: 1.35;
+    font-size: 13.5px;
 }
 
 /* REPORT */
 
-.highlight{
-background:#edf2f7;
-border:1px solid #d6dde7;
-padding:11px;
-border-radius:10px;
-margin-top:10px;
-line-height:1.4;
-font-size:14px;
-font-weight:600;
+.highlight {
+    background: #edf2f7;
+    border: 1px solid #d6dde7;
+
+    padding: 11px;
+    border-radius: 10px;
+
+    margin-top: 10px;
+    line-height: 1.4;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 /* ERROR */
 
-.error{
-color:red;
-font-weight:bold;
+.error {
+    color: red;
+    font-weight: bold;
 }
 
 /* LOADING */
 
-.loading{
-color:#082f75;
-font-weight:bold;
+.loading {
+    color: #082f75;
+    font-weight: bold;
 }
 
 /* FOOTER */
 
-.footer{
-margin-top:auto;
-padding:10px;
-font-size:12px;
-color:#6b7280;
+.footer {
+    flex-shrink: 0;
+
+    margin-top: auto;
+
+    padding: 12px 10px
+        calc(12px + env(safe-area-inset-bottom));
+
+    font-size: 12px;
+    color: #6b7280;
+    text-align: center;
 }
 
-/* MOBILE */
+/* SMALL MOBILE SCREENS */
 
-@media(max-width:600px){
+@media (max-width: 600px) {
 
-input{
-width:60%;
-font-size:14px;
+    .header {
+        padding: 10px 10px 12px;
+    }
+
+    .header h2 {
+        font-size: 17px;
+    }
+
+    .header h3 {
+        font-size: 13px;
+    }
+
+    .header h4 {
+        font-size: 11.5px;
+    }
+
+    .card {
+        padding: 14px;
+        margin: 12px auto;
+        width: calc(100% - 28px);
+    }
+
+    .shift-title {
+        font-size: 14px;
+        margin-bottom: 9px;
+    }
+
+    .shift-box select {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .search-box {
+        gap: 8px;
+    }
+
+    input {
+        font-size: 13px;
+        padding: 11px 9px;
+    }
+
+    button {
+        padding: 11px 14px;
+        font-size: 13px;
+    }
+
+    .result h2 {
+        font-size: 18px;
+    }
+
+    .footer {
+        font-size: 11.5px;
+    }
 }
 
-button{
-width:auto;
-font-size:14px;
-padding:12px 18px;
-}
+/* SHORT HEIGHT DEVICES */
 
-.result h2{
-font-size:18px;
-}
+@media (max-height: 700px) and (max-width: 600px) {
 
-.shift-box select{
-width:100%;
-max-width:250px;
-}
+    .header {
+        padding: 7px 9px 9px;
+    }
 
-}
+    .header h2,
+    .header h3,
+    .header h4 {
+        margin: 3px 0;
+    }
 
+    .header h2 {
+        font-size: 16px;
+    }
+
+    .header h3 {
+        font-size: 12px;
+    }
+
+    .header h4 {
+        font-size: 11px;
+    }
+
+    .card {
+        padding: 12px;
+        margin: 9px auto;
+    }
+
+    .shift-title {
+        margin-bottom: 7px;
+    }
+
+    .shift-box {
+        margin-bottom: 9px;
+    }
+
+    .shift-box select,
+    input,
+    button {
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    .footer {
+        padding-top: 8px;
+        padding-bottom:
+            calc(8px + env(safe-area-inset-bottom));
+    }
+}
 </style>
 </head>
 
@@ -248,502 +375,453 @@ max-width:250px;
 
 <div class="main-content">
 
-<div class="header">
+    <div class="header">
 
-<h2>BITS EXAMINATION</h2>
+        <h2>BITS EXAMINATION</h2>
 
-<h3>CANDIDATE SEATING ARRANGEMENT</h3>
+        <h3>CANDIDATE SEATING ARRANGEMENT</h3>
 
-<h4>CENTRE : JYOTHY INSTITUTE OF TECHNOLOGY </h4>
+        <h4>CENTRE : RV INSTITUTE OF TECHNOLOGY</h4>
 
-<h4>🗓️ Date: 27-06-2026 | 🕘 Shift : Select Below</h4>
+        <h4>
+            🗓️ Date: 13-12-2026 |
+            🕘 Shift : Select Below
+        </h4>
 
-</div>
-
-
-<div class="card">
-
-<!-- SHIFT SELECTION -->
-
-<div class="shift-title">
-SELECT YOUR SHIFT
-</div>
-
-<div class="shift-box">
-
-<select id="shiftSelect">
-
-<option value="">
--- Select Your Shift --
-</option>
-
-<option value="seating1.xlsx">
-1st SHIFT 9:00 AM
-</option>
-
-<option value="seating2.xlsx">
-2nd SHIFT 1:00 PM
-</option>
-
-<option value="seating3.xlsx">
-3rd SHIFT 4:30 PM
-</option>
-
-</select>
-
-</div>
+    </div>
 
 
-<!-- SEARCH AREA -->
+    <div class="card">
 
-<div class="search-box">
+        <div class="shift-title">
+            SELECT YOUR SHIFT
+        </div>
 
-<input
-id="idInput"
-placeholder="ENTER BITS ID (EX:2024BT78)"
-autofocus
-disabled>
+        <div class="shift-box">
 
-<button
-id="searchButton"
-onclick="search()"
-disabled>
+            <select id="shiftSelect">
 
-Search
+                <option value="">
+                    -- Select Your Shift --
+                </option>
 
-</button>
+                <option value="seating1.xlsx">
+                    1st SHIFT 9:00 AM
+                </option>
 
-</div>
+                <option value="seating2.xlsx">
+                    2nd SHIFT 1:00 PM
+                </option>
+
+                <option value="seating3.xlsx">
+                    3rd SHIFT 4:30 PM
+                </option>
+
+            </select>
+
+        </div>
 
 
-<div id="result" class="result"></div>
+        <div class="search-box">
 
-</div>
+            <input
+                id="idInput"
+                placeholder="ENTER BITS ID (EX:2024BT78)"
+                autocomplete="off"
+                disabled
+            >
+
+            <button
+                id="searchButton"
+                onclick="search()"
+                disabled
+            >
+                Search
+            </button>
+
+        </div>
+
+
+        <div id="result" class="result"></div>
+
+    </div>
 
 </div>
 
 
 <div class="footer">
-
-DEVELOPED BY SUDARSAN NB
-
+    DEVELOPED BY SUDARSAN NB
 </div>
 
 
-<!-- XLSX LIBRARY -->
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-
 
 <script>
 
 let data = {};
-
 let selectedFile = "";
-
 let dataLoaded = false;
+let requestNumber = 0;
 
 
 /* ELEMENTS */
 
-const shiftSelect =
-document.getElementById("shiftSelect");
+const shiftSelect = document.getElementById("shiftSelect");
+const idInput = document.getElementById("idInput");
+const searchButton = document.getElementById("searchButton");
+const result = document.getElementById("result");
 
-const idInput =
-document.getElementById("idInput");
 
-const searchButton =
-document.getElementById("searchButton");
+/* NORMALIZE CANDIDATE ID */
 
-const result =
-document.getElementById("result");
+function normalizeID(value) {
+    return String(value ?? "")
+        .replace(/\s+/g, "")
+        .toUpperCase();
+}
+
+
+/* CLEAN EXCEL TEXT */
+
+function cleanText(value) {
+    return String(value ?? "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+
+/* ESCAPE HTML */
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
 
 
 /* SHIFT SELECTION */
 
-shiftSelect.addEventListener("change", function(){
+shiftSelect.addEventListener("change", function () {
 
-selectedFile = this.value;
+    const currentRequest = ++requestNumber;
 
-data = {};
+    selectedFile = this.value;
 
-dataLoaded = false;
+    data = {};
+    dataLoaded = false;
 
-idInput.value = "";
+    idInput.value = "";
+    idInput.disabled = true;
+    searchButton.disabled = true;
 
-result.innerHTML = "";
+    result.innerHTML = "";
 
+    if (!selectedFile) {
+        return;
+    }
 
-/* NO SHIFT SELECTED */
+    result.innerHTML = `
+        <p class="loading">
+            ⏳ Loading seating data...
+        </p>
+    `;
 
-if(!selectedFile){
 
-idInput.disabled = true;
+    const fileToLoad = selectedFile;
 
-searchButton.disabled = true;
 
-return;
+    fetch(fileToLoad + "?v=" + Date.now(), {
+        cache: "no-store"
+    })
 
-}
+    .then(response => {
 
+        if (!response.ok) {
+            throw new Error("Excel file not found");
+        }
 
-/* SHIFT SELECTED */
+        return response.arrayBuffer();
 
-idInput.disabled = true;
+    })
 
-searchButton.disabled = true;
+    .then(fileData => {
 
-result.innerHTML = `
+        if (currentRequest !== requestNumber) {
+            return;
+        }
 
-<p class="loading">
-⏳ Loading seating data...
-</p>
+        const workbook = XLSX.read(fileData, {
+            type: "array"
+        });
 
-`;
+        if (!workbook.SheetNames.length) {
+            throw new Error("No worksheet found");
+        }
 
+        const sheet = workbook.Sheets[
+            workbook.SheetNames[0]
+        ];
 
-/* LOAD SELECTED EXCEL */
+        const json = XLSX.utils.sheet_to_json(sheet, {
+            defval: "",
+            raw: false
+        });
 
-fetch(selectedFile)
+        if (json.length === 0) {
+            throw new Error("Excel file is empty");
+        }
 
-.then(response => {
+        const newData = {};
 
-if(!response.ok){
 
-throw new Error("Excel file not found");
+        json.forEach(row => {
 
-}
+            const id = normalizeID(row["Candidate ID"]);
 
-return response.arrayBuffer();
+            if (!id) {
+                return;
+            }
 
-})
+            newData[id] = {
 
-.then(fileData => {
+                name: cleanText(row["Candidate Name"]),
 
-let workbook =
-XLSX.read(fileData, {
-type:"array"
-});
+                program: cleanText(row["Program Name"]),
 
+                floor: cleanText(row["Floor"]),
 
-if(!workbook.SheetNames.length){
+                block: cleanText(row["Block"]),
 
-throw new Error("No worksheet found");
+                lab: cleanText(row["Lab"]),
 
-}
+                system: cleanText(row["System Number"])
 
+            };
 
-let sheet =
-workbook.Sheets[
-workbook.SheetNames[0]
-];
+        });
 
 
-let json =
-XLSX.utils.sheet_to_json(sheet);
+        if (Object.keys(newData).length === 0) {
+            throw new Error("No Candidate ID found");
+        }
 
 
-if(json.length === 0){
+        if (currentRequest !== requestNumber) {
+            return;
+        }
 
-throw new Error("Excel file is empty");
+        data = newData;
+        dataLoaded = true;
 
-}
+        idInput.disabled = false;
+        searchButton.disabled = false;
 
+        result.innerHTML = `
+            <p class="loading">
+                ✅ ${getShiftName(fileToLoad)} selected.
+                Enter your BITS ID.
+            </p>
+        `;
 
-/* CLEAR PREVIOUS DATA */
+        idInput.focus();
 
-data = {};
+    })
 
+    .catch(error => {
 
-/* READ EXCEL DATA */
+        if (currentRequest !== requestNumber) {
+            return;
+        }
 
-json.forEach(row => {
+        data = {};
+        dataLoaded = false;
 
-if(!row["Candidate ID"])
-return;
+        idInput.disabled = true;
+        searchButton.disabled = true;
 
+        result.innerHTML = `
+            <p class="error">
+                ❌ Unable to load ${getShiftName(fileToLoad)} data.
+            </p>
 
-let id =
-row["Candidate ID"]
-.toString()
-.trim()
-.toUpperCase();
+            <p>
+                Please contact the Help Desk.
+            </p>
+        `;
 
+        console.error(error);
 
-data[id] = {
-
-name: row["Candidate Name"],
-
-program: row["Program Name"],
-
-floor: row["Floor"],
-
-block: row["Block"],
-
-lab: row["Lab"],
-
-system: row["System Number"]
-
-};
-
-});
-
-
-/* CHECK WHETHER DATA WAS LOADED */
-
-if(Object.keys(data).length === 0){
-
-throw new Error("No Candidate ID found");
-
-}
-
-
-dataLoaded = true;
-
-idInput.disabled = false;
-
-searchButton.disabled = false;
-
-result.innerHTML = `
-
-<p class="loading">
-✅ ${getShiftName(selectedFile)} selected. Enter your BITS ID.
-</p>
-
-`;
-
-idInput.focus();
-
-})
-
-.catch(error => {
-
-data = {};
-
-dataLoaded = false;
-
-idInput.disabled = true;
-
-searchButton.disabled = true;
-
-result.innerHTML = `
-
-<p class="error">
-❌ Unable to load ${getShiftName(selectedFile)} data.
-</p>
-
-<p>
-Please contact the Help Desk.
-</p>
-
-`;
-
-console.error(error);
-
-});
+    });
 
 });
 
 
 /* SHIFT NAME */
 
-function getShiftName(file){
+function getShiftName(file) {
 
-if(file === "seating1.xlsx")
-return "1st SHIFT";
+    if (file === "seating1.xlsx")
+        return "1st SHIFT";
 
-if(file === "seating2.xlsx")
-return "2nd SHIFT";
+    if (file === "seating2.xlsx")
+        return "2nd SHIFT";
 
-if(file === "seating3.xlsx")
-return "3rd SHIFT";
+    if (file === "seating3.xlsx")
+        return "3rd SHIFT";
 
-return "selected shift";
+    return "selected shift";
 
 }
 
 
 /* SEARCH */
 
-function search(){
+function search() {
 
+    if (!selectedFile) {
 
-/* SHIFT CHECK */
+        result.innerHTML = `
+            <p class="error">
+                ⚠️ Please select your shift first.
+            </p>
+        `;
 
-if(!selectedFile){
+        return;
+    }
 
-result.innerHTML = `
 
-<p class="error">
-⚠️ Please select your shift first.
-</p>
+    if (!dataLoaded) {
 
-`;
+        result.innerHTML = `
+            <p class="loading">
+                ⏳ Seating data is still loading.
+                Please wait.
+            </p>
+        `;
 
-return;
+        return;
+    }
 
-}
 
+    const id = normalizeID(idInput.value);
 
-/* DATA CHECK */
 
-if(!dataLoaded){
+    if (!id) {
 
-result.innerHTML = `
+        result.innerHTML = `
+            <p class="error">
+                ❌ Please enter Candidate ID.
+            </p>
+        `;
 
-<p class="loading">
-⏳ Seating data is still loading. Please wait.
-</p>
+        idInput.focus();
 
-`;
+        return;
+    }
 
-return;
 
-}
+    const s = data[id];
 
 
-/* GET ID */
+    if (!s) {
 
-let id =
-idInput.value
-.trim()
-.toUpperCase();
+        result.innerHTML = `
+            <p class="error">
+                ❌ Student not found!
+                Please recheck your BITS ID.
+            </p>
 
+            <p>
+                If data not found 👉 Contact Help Desk:
+                Ground floor, Lab-G06
+            </p>
+        `;
 
-/* EMPTY ID */
+        return;
+    }
 
-if(!id){
 
-result.innerHTML = `
+    result.innerHTML = `
 
-<p class="error">
-❌ Please enter Candidate ID.
-</p>
+        <h2>${escapeHTML(s.name || "-")}</h2>
 
-`;
+        <div class="info-box">
 
-idInput.focus();
+            <p>
+                <span class="label">📖 Program:</span>
+                <span class="value">${escapeHTML(s.program || "-")}</span>
+            </p>
 
-return;
+            <p>
+                <span class="label">🏢 Floor:</span>
+                <span class="value">${escapeHTML(s.floor || "-")}</span>
+            </p>
 
-}
+            <p>
+                <span class="label">🏣 Block:</span>
+                <span class="value">${escapeHTML(s.block || "-")}</span>
+            </p>
 
+            <p>
+                <span class="label">🪟 Lab:</span>
+                <span class="value">${escapeHTML(s.lab || "-")}</span>
+            </p>
 
-/* FIND STUDENT */
+            <p>
+                <span class="label">🖥️ System No:</span>
+                <span class="value">${escapeHTML(s.system || "-")}</span>
+            </p>
 
-let s = data[id];
+        </div>
 
 
-/* STUDENT NOT FOUND */
+        <div class="highlight">
 
-if(!s){
+            📍 Report to
+            <b>${escapeHTML(s.floor || "-")}</b> Floor,
+            <b>${escapeHTML(s.block || "-")}</b>,
+            Lab <b>${escapeHTML(s.lab || "-")}</b>,
+            System <b>${escapeHTML(s.system || "-")}</b>
 
-result.innerHTML = `
+        </div>
 
-<p class="error">
-❌ Student not found! Please recheck your BITS ID.
-</p>
 
-<p>
-If data not found 👉 Contact Help Desk:
-2nd floor, Lab Computer Lab-2
-</p>
+        <div class="info-box">
 
-`;
+            ✅ <b>Mandatory:</b><br>
 
-return;
+            Please check your shift details before proceeding
+            and take a screenshot. Show the screenshot to
+            the invigilator!
 
-}
+        </div>
 
 
-/* DISPLAY RESULT */
+        <div class="info-box">
 
-result.innerHTML = `
+            ℹ️ <b>Note:</b><br>
 
-<h2>${s.name || "-"}</h2>
+            For any queries please visit
+            Lab-G06, Ground Floor.
 
+        </div>
 
-<div class="info-box">
-
-<p>
-<span class="label">📖 Program:</span>
-<span class="value">${s.program || "-"}</span>
-</p>
-
-
-<p>
-<span class="label">🏢 Floor:</span>
-<span class="value">${s.floor || "-"}</span>
-</p>
-
-
-<p>
-<span class="label">🏣 Block:</span>
-<span class="value">${s.block || "-"}</span>
-</p>
-
-
-<p>
-<span class="label">🪟 Lab:</span>
-<span class="value">${s.lab || "-"}</span>
-</p>
-
-
-<p>
-<span class="label">🖥️ System No:</span>
-<span class="value">${s.system || "-"}</span>
-</p>
-
-</div>
-
-
-<div class="highlight">
-
-📍 Report to
-<b>${s.floor || "-"}</b> Floor,
-<b>${s.block || "-"}</b>,
-Lab <b>${s.lab || "-"}</b>,
-System <b>${s.system || "-"}</b>
-
-</div>
-
-
-<div class="info-box">
-
-✅ <b>Mandatory:</b><br>
-
-<B>Please check your shift details before proceeding and take a screenshot.Show the screenshot to the invigilator!</B>
-
-</div>
-
-
-<div class="info-box">
-
-ℹ️ <b>Note:</b><br>
-
-For any queries please visit
-Computer Lab-2, 2nd Floor.
-
-</div>
-
-`;
+    `;
 
 }
 
 
 /* ENTER KEY */
 
-idInput.addEventListener(
-"keydown",
-function(e){
+idInput.addEventListener("keydown", function (e) {
 
-if(e.key === "Enter"){
-
-e.preventDefault();
-
-search();
-
-}
+    if (e.key === "Enter") {
+        e.preventDefault();
+        search();
+    }
 
 });
 
@@ -752,3 +830,4 @@ search();
 
 </body>
 </html>
+```
